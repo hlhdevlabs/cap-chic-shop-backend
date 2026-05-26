@@ -21,11 +21,10 @@ const PORT = process.env.PORT || 8788;
 
 // Middleware global
 app.use(cors({
-  origin: [
-    'http://localhost:5173', // Vite dev server
-    'http://localhost:4173', // Vite preview
-    process.env.FRONTEND_URL || 'https://crwn.co',
-  ],
+  origin: function (origin, callback) {
+    // Permite de manera dinámica cualquier origen para facilitar despliegues multiplataforma (Hostinger + Render)
+    callback(null, true);
+  },
   credentials: true,
 }));
 

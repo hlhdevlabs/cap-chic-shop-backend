@@ -68,9 +68,10 @@ router.post("/login", async (req, res, _next) => {
       };
       const token = jwt.sign(user, JWT_SECRET, { expiresIn: "30d" });
 
+      const isProduction = process.env.NODE_ENV === "production";
       res.setHeader(
         "Set-Cookie",
-        `auth_token=${token}; HttpOnly; Max-Age=${30 * 24 * 60 * 60}; Path=/; SameSite=Lax${process.env.NODE_ENV === "production" ? "; Secure" : ""}`
+        `auth_token=${token}; HttpOnly; Max-Age=${30 * 24 * 60 * 60}; Path=/; SameSite=${isProduction ? "None" : "Lax"}${isProduction ? "; Secure" : ""}`
       );
       return res.json({ success: true, user, token });
     }
@@ -104,9 +105,10 @@ router.post("/login", async (req, res, _next) => {
 
     const token = jwt.sign(user, JWT_SECRET, { expiresIn: "30d" });
 
+    const isProduction = process.env.NODE_ENV === "production";
     res.setHeader(
       "Set-Cookie",
-      `auth_token=${token}; HttpOnly; Max-Age=${30 * 24 * 60 * 60}; Path=/; SameSite=Lax${process.env.NODE_ENV === "production" ? "; Secure" : ""}`
+      `auth_token=${token}; HttpOnly; Max-Age=${30 * 24 * 60 * 60}; Path=/; SameSite=${isProduction ? "None" : "Lax"}${isProduction ? "; Secure" : ""}`
     );
     return res.json({ success: true, user, token });
   } catch (error) {
@@ -178,9 +180,10 @@ router.post("/google", async (req, res, _next) => {
 
     const token = jwt.sign(user, JWT_SECRET, { expiresIn: "30d" });
 
+    const isProduction = process.env.NODE_ENV === "production";
     res.setHeader(
       "Set-Cookie",
-      `auth_token=${token}; HttpOnly; Max-Age=${30 * 24 * 60 * 60}; Path=/; SameSite=Lax${process.env.NODE_ENV === "production" ? "; Secure" : ""}`
+      `auth_token=${token}; HttpOnly; Max-Age=${30 * 24 * 60 * 60}; Path=/; SameSite=${isProduction ? "None" : "Lax"}${isProduction ? "; Secure" : ""}`
     );
     return res.json({ success: true, user, token });
   } catch (error) {
@@ -228,9 +231,10 @@ router.get("/profile", async (req, res, _next) => {
 
 // Endpoint: POST /api/auth/logout
 router.post("/logout", (req, res, _next) => {
+  const isProduction = process.env.NODE_ENV === "production";
   res.setHeader(
     "Set-Cookie",
-    "auth_token=; HttpOnly; SameSite=Lax; Max-Age=0; Path=/"
+    `auth_token=; HttpOnly; Max-Age=0; Path=/; SameSite=${isProduction ? "None" : "Lax"}${isProduction ? "; Secure" : ""}`
   );
   return res.json({ success: true });
 });
